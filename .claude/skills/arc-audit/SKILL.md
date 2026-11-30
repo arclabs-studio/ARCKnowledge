@@ -234,15 +234,15 @@ grep -rn "DispatchQueue\.main" Sources/ --include="*.swift"
 - [ ] All `public` functions have DocC documentation
 - [ ] DocC includes `- Parameter`, `- Returns`, `- Throws` where applicable
 - [ ] README.md exists and follows template
-- [ ] No hardcoded user-facing strings (use `String(localized:)`)
+- [ ] No unlocalized user-facing strings (view literals, `String(localized:)` or `LocalizedStringResource` outside views)
 
 **How to scan**:
 ```bash
 # Check for undocumented public APIs
 grep -rn "^    public " Sources/ --include="*.swift" -B1 | grep -v "///"
 
-# Check for hardcoded strings in Views
-grep -rn 'Text("' Sources/ --include="*.swift" | grep -v "String(localized:"
+# Check for view literals wrapped in a localization call
+grep -rnE 'Text\((String\(localized|NSLocalizedString)' Sources/ --include="*.swift"
 ```
 
 ---

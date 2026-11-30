@@ -604,244 +604,72 @@ Assets.xcassets/
 
 ### String Catalogs (.xcstrings)
 
-**Modern Approach** (iOS 15+):
 ```
 Resources/
-└── Localizable.xcstrings
+├── Localizable.xcstrings
+└── InfoPlist.xcstrings
 ```
 
-ARC Labs exclusively uses String Catalogs for all localization. Legacy `.strings` files are not permitted.
+ARC Labs uses String Catalogs for all localization. New projects do not add legacy `.strings` or `.stringsdict` files.
 
-### Key Naming Convention
+The catalog is generated. Each build extracts the localizable strings from the code and updates it. Never edit `Localizable.xcstrings` by hand: add translations, comments and variations in the String Catalog editor.
 
-**Format**: `[module].[screen].[element].[type]`
+### Keys
 
-Keys use a hierarchical dot notation that provides context about where and how the string is used.
+ARC Labs follows Apple's guidance in [Preparing your app's text for translation](https://developer.apple.com/documentation/xcode/preparing-your-apps-text-for-translation) and [Localizing and varying text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog).
 
-#### Structure Rules
+**The key is the English source text.** New code does not hand-write identifier keys such as `home.restaurants.title` or `welcome_message`.
 
-1. **Module/Section**: Top-level feature or domain (auth, onboarding, home, profile, restaurant, settings, common, error)
-2. **Screen/Component**: Specific view or component where the string appears
-3. **Element**: The UI element or semantic meaning
-4. **Type** (optional): Clarifies the element type (button, title, subtitle, placeholder, error, message, label)
-
-#### Examples
-
-**Authentication Flow**:
 ```swift
-"auth.login.email.placeholder" = "Email address"
-"auth.login.password.error.invalid" = "Invalid password"
-"auth.login.submit.button" = "Sign In"
-"auth.signup.terms.message" = "By continuing, you agree to our Terms"
-```
+// SwiftUI: string literals in views are localizable automatically
+Text("Nearby Restaurants")
+Button("Reserve Table") { viewModel.onTappedReserve() }
 
-**Onboarding**:
-```swift
-"onboarding.welcome.title" = "Welcome to FavRes"
-"onboarding.welcome.subtitle" = "Discover your favorite restaurants"
-"onboarding.step1.title" = "Save Your Favorites"
-"onboarding.step1.description" = "Keep track of restaurants you love"
-"onboarding.permissions.location.title" = "Enable Location"
-```
+// A comment gives translators context
+Text("Explore", comment: "Tab bar item title for the Explore screen")
 
-**Home Screen**:
-```swift
-"home.welcome.message" = "Good morning!"
-"home.nearby.section.title" = "Nearby Restaurants"
-"home.favorites.empty.message" = "No favorites yet"
-"home.search.placeholder" = "Search restaurants..."
-```
+// Outside views
+let message = String(localized: "No favorites yet")
 
-**Restaurant Detail**:
-```swift
-"restaurant.detail.reserve.button" = "Reserve Table"
-"restaurant.detail.share.action" = "Share"
-"restaurant.detail.hours.label" = "Opening Hours"
-"restaurant.detail.rating.accessibility" = "Rating: %@ stars"
-```
-
-**Profile & Settings**:
-```swift
-"profile.settings.title" = "Settings"
-"profile.edit.save.button" = "Save Changes"
-"profile.logout.confirm.title" = "Sign Out?"
-"profile.logout.confirm.message" = "Are you sure you want to sign out?"
-"settings.notifications.toggle" = "Push Notifications"
-"settings.privacy.section.title" = "Privacy"
-```
-
-**Common & Errors**:
-```swift
-"common.ok.button" = "OK"
-"common.cancel.button" = "Cancel"
-"common.save.button" = "Save"
-"common.delete.button" = "Delete"
-"common.loading.message" = "Loading..."
-
-"error.network.title" = "Connection Error"
-"error.network.message" = "Please check your internet connection"
-"error.generic.title" = "Something went wrong"
-```
-
-### String Catalog Structure
-
-**Localizable.xcstrings**:
-```json
-{
-  "sourceLanguage": "en",
-  "strings": {
-    "onboarding.welcome.title": {
-      "extractionState": "manual",
-      "comment": "Title shown on the first onboarding screen when user opens the app for the first time",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Welcome to FavRes"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bienvenido a FavRes"
-          }
-        }
-      }
-    },
-    "restaurant.detail.reserve.button": {
-      "extractionState": "manual",
-      "comment": "Button text to reserve a table at the restaurant",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reserve Table"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reservar Mesa"
-          }
-        }
-      }
-    }
-  },
-  "version": "1.0"
+// Text passed between types keeps its localization context
+struct SectionHeader {
+    let title: LocalizedStringResource
 }
 ```
 
-### Usage in Code
+Rules:
 
-**SwiftUI**:
-```swift
-// Direct usage
-Text("onboarding.welcome.title")
+- Do not wrap a view literal in `String(localized:)` or `NSLocalizedString`. SwiftUI already localizes it, and the wrapper resolves the string eagerly.
+- Type user-facing text that crosses a type boundary as `LocalizedStringResource`, not `String`.
+- Build a sentence with interpolation (`Text("Created by \(authorName)")`), never by concatenating fragments.
+- Use `Text(verbatim:)` for text that must not be localized.
+- In-app language switching, navigation titles and package strings have their own rules: see `Quality/localization.md`.
 
-// With String interpolation
-Text("restaurant.detail.rating.accessibility", arguments: [rating])
+### Generated Symbols
 
-// With LocalizedStringKey
-let key: LocalizedStringKey = "auth.login.submit.button"
-Button(key) { /* action */ }
-```
-
-**UIKit**:
-```swift
-// NSLocalizedString
-label.text = NSLocalizedString("home.welcome.message", comment: "")
-
-// With Bundle
-let text = Bundle.main.localizedString(
-    forKey: "error.network.message",
-    value: nil,
-    table: nil
-)
-```
-
-### Type-Safe Localization (Recommended)
-
-Use SwiftGen to generate type-safe accessors:
+When a string needs a key that is separate from its text (long copy, or text that changes often), add the key in the String Catalog editor and use the symbol Xcode generates for it. See [Using generated localizable symbols in your code](https://developer.apple.com/documentation/xcode/using-generated-localizable-symbols-in-your-code).
 
 ```swift
-// Generated by SwiftGen
-Text(L10n.Onboarding.Welcome.title)
-Button(L10n.Restaurant.Detail.Reserve.button) { /* action */ }
+// Key TITLE in Discover.xcstrings
+Text(.Discover.title)
+
+// Outside views
+let title = String(localized: .Discover.title)
 ```
 
-**SwiftGen Configuration** (swiftgen.yml):
-```yaml
-strings:
-  inputs: FavRes/Resources/Localizable.xcstrings
-  outputs:
-    - templateName: structured-swift5
-      output: FavRes/Generated/Strings.swift
-```
+Xcode creates a static property for a string without format specifiers and a function with parameters for a string with them. Both return `LocalizedStringResource`. Older projects enable the **Generate String Catalog Symbols** build setting.
 
-### Best Practices
-
-#### Do ✅
-
-- Use hierarchical dot notation
-- Keep keys consistent across the app
-- Add descriptive comments for context
-- Use semantic names (describe purpose, not content)
-- Group related strings by feature/module
-- Include the element type when ambiguous
-- Use `common.` prefix for reusable strings
-- Leverage SwiftGen for type safety
-
-#### Don't ❌
-
-- Don't use literal content as keys: ~~`"Welcome to FavRes"`~~
-- Don't mix context with content: ~~`"welcome_app_favres"`~~
-- Don't be too generic: ~~`"message"`~~ or ~~`"title"`~~
-- Don't use underscores: ~~`"auth_login_button"`~~ (use dots)
-- Don't include the app name in keys
-- Don't repeat the same string with different keys (use `common.`)
-- Don't skip comments—context helps translators
+Generated symbols are the only sanctioned form of identifier keys. Do not type identifier keys as string literals, and do not add SwiftGen or any other third-party generator.
 
 ### Pluralization
 
-String Catalogs support native pluralization:
+Interpolate the count in the string:
 
-```json
-{
-  "restaurant.list.count": {
-    "localizations": {
-      "en": {
-        "variations": {
-          "plural": {
-            "zero": {
-              "stringUnit": {
-                "state": "translated",
-                "value": "No restaurants"
-              }
-            },
-            "one": {
-              "stringUnit": {
-                "state": "translated",
-                "value": "%lld restaurant"
-              }
-            },
-            "other": {
-              "stringUnit": {
-                "state": "translated",
-                "value": "%lld restaurants"
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-**Usage**:
 ```swift
-Text("restaurant.list.count", arguments: [count])
+Text("\(count) restaurants")
 ```
+
+After the build adds the key to the catalog, Control-click it in the String Catalog editor and choose **Vary by Plural**. Xcode adds the plural forms that each language requires.
 
 ### Supported Languages
 ```
@@ -851,16 +679,9 @@ Project Settings → Info → Localizations
   ✓ French (optional)
 ```
 
-### Migration from .strings files
+### Existing Projects
 
-If migrating from legacy `.strings` files:
-
-1. **Xcode → Editor → Export for Localization**
-2. **Import to String Catalog**
-3. **Refactor keys** to follow new convention
-4. **Add comments** for translator context
-5. **Delete** old `.strings` files
-6. **Update code** to use new keys
+Apps that already use identifier keys keep them and do not migrate. The rules above apply to new projects and to new strings in projects that already use English source text.
 
 ---
 
@@ -1108,7 +929,7 @@ xcodebuild -exportArchive \
 - Skip code signing setup
 - Ignore build warnings
 - Use legacy .strings files (use String Catalogs .xcstrings)
-- Use underscores in localization keys (use dot notation)
+- Hand-write identifier keys for localized strings (the key is the English text; use generated symbols when a separate key is needed)
 - Commit derived data
 - Modify project files manually (use Xcode)
 - Skip privacy descriptions

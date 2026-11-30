@@ -753,7 +753,7 @@ See [`ui-guidelines.md`](https://github.com/arclabs-studio/ARCKnowledge/blob/mai
 - [ ] VoiceOver labels on interactive elements
 - [ ] Dynamic Type supported
 - [ ] Dark/Light mode renders correctly
-- [ ] All strings use `String(localized:)`
+- [ ] All user-facing strings are localizable
 - [ ] English + Spanish translations provided
 
 ### Integration

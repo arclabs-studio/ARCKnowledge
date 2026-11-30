@@ -157,7 +157,7 @@ Community skills, MCPs, and Claude Code plugins are documented separately:
 8. **No Commented Code** - Delete it or fix it
 9. **No TODO Without Ticket** - Create Linear issue first
 10. **No Merging Without Review** - All code reviewed before merge
-11. **No Hardcoded Strings** - Use `String(localized:)` with English keys
+11. **No Unlocalized Strings** - English literals in SwiftUI views (`Text("Catalog")` localizes automatically); `String(localized:)` or `LocalizedStringResource` outside views. The key is the English text
 12. **No Skipping Accessibility** - VoiceOver labels, Dynamic Type support
 13. **No Skipping Dark Mode** - All views render correctly in both modes
 14. **`@MainActor` Placement — Match the Module** - In **app targets**: ViewModels and UI-facing model classes belong on the main actor — prefer `@MainActor @Observable final class` at class level (WWDC 2025-268, 306). In **Swift packages**: never apply blanket `@MainActor` by default — use `nonisolated` and add `@MainActor` only when justified (SwiftUI/UIKit navigation primitives, SwiftData `@Model` non-Sendability, or APIs inherently UI-bound). **Use Cases and Repository implementations** are always actor-agnostic — never `@MainActor`.

@@ -753,7 +753,7 @@ See [`ui-guidelines.md`](../Quality/ui-guidelines.md) for full checklist. Key it
 - [ ] VoiceOver labels on interactive elements
 - [ ] Dynamic Type supported
 - [ ] Dark/Light mode renders correctly
-- [ ] All strings use `String(localized:)`
+- [ ] All user-facing strings are localizable
 - [ ] English + Spanish translations provided
 
 ### Integration
