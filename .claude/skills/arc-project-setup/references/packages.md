@@ -435,7 +435,7 @@ Before 1.0.0, use `0.x.y`:
 
 ### Coverage Target
 
-**Packages**: 100% coverage target, 80% minimum
+**Packages**: 100% coverage target, 80% minimum. CI fails below 80% and warns below 100%.
 
 ### Test Organization
 

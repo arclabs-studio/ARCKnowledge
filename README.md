@@ -242,7 +242,7 @@ ARCKnowledge embodies ARC Labs Studio's commitment to quality:
 
 **Core Values:** Simple, Lovable, Complete • Quality Over Speed • Modular by Design • Professional Standards • Native First
 
-**Technical Standards:** Clean Architecture • SOLID Principles • Protocol-Oriented Design • Dependency Injection • Swift 6 • 100% Test Coverage (packages) / 80%+ (apps)
+**Technical Standards:** Clean Architecture • SOLID Principles • Protocol-Oriented Design • Dependency Injection • Swift 6 • Test coverage: minimum 80% (packages and apps), target 100% (packages)
 
 For complete philosophy and guidelines, see [CLAUDE.md](CLAUDE.md).
 

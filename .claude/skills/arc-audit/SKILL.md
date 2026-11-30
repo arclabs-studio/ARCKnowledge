@@ -166,7 +166,7 @@ find Sources -path "*/Data/Models/*.swift" -o -path "*/Data/DTOs/*.swift" -type 
 - [ ] Every ViewModel has corresponding tests
 - [ ] Tests follow AAA/Given-When-Then pattern
 - [ ] Mock objects exist for all repository protocols
-- [ ] Test coverage meets threshold (100% packages, 80%+ apps)
+- [ ] Test coverage meets threshold (minimum 80% in packages and apps; packages target 100%)
 - [ ] No `@MainActor` on `@Suite` (only on specific test methods)
 
 **How to scan**:

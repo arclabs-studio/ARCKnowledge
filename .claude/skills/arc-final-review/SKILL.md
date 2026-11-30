@@ -138,7 +138,7 @@ Before shipping, verify:
 
 ### Unit/Package Tests
 - [ ] Run tests: `swift test` or `xcodebuild test`
-- [ ] Coverage meets threshold (100% packages, 80%+ apps)
+- [ ] Coverage meets threshold (minimum 80% in packages and apps; packages target 100%)
 
 ### Code Style
 - [ ] Zero compiler warnings (`make build` or `swift build` outputs no warnings)

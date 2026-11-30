@@ -145,7 +145,7 @@ swift test
 ### Coverage
 
 - **Packages:** Target 100%, minimum 80%
-- **Apps:** Target 80%+
+- **Apps:** Minimum 80%
 
 ---
 

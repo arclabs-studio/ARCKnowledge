@@ -418,7 +418,7 @@ struct MyView: View {
 
 **Framework**: Swift Testing (`@Test`, `@Suite`, `#expect`) — NEVER XCTest
 
-**Coverage**: 100% target for packages, 80%+ for apps
+**Coverage**: CI fails below 80% in packages and apps. Packages target 100% and CI warns below it.
 
 **Mandatory tests**:
 - Every **UseCase** must have unit tests (test business rules, validation, error paths)
