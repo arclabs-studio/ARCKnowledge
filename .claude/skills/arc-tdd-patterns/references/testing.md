@@ -633,7 +633,7 @@ Before considering a feature complete:
 - [ ] All Use Cases tested (business logic, validation, edge cases)
 - [ ] All Repositories tested (data access, caching, errors)
 - [ ] All Entities tested (validation, computed properties)
-- [ ] Coverage meets requirements (80% packages, 60% apps)
+- [ ] Coverage meets requirements (minimum 80% in packages and apps; packages target 100%)
 
 ### Quality
 - [ ] Tests are independent (no shared state)

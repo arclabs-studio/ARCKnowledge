@@ -138,7 +138,7 @@ Before shipping, verify:
 
 ### Unit/Package Tests
 - [ ] Run tests: `swift test` or `xcodebuild test`
-- [ ] Coverage meets threshold (100% packages, 80%+ apps)
+- [ ] Coverage meets threshold (minimum 80% in packages and apps; packages target 100%)
 
 ### Code Style
 - [ ] Zero compiler warnings (`make build` or `swift build` outputs no warnings)
@@ -201,7 +201,7 @@ What's done well in this change:
 
 ### Concurrency Checklist
 - [ ] No `Task.detached` capturing `@MainActor` state
-- [ ] `@MainActor` per-method only (NOT blanket on ViewModel class)
+- [ ] App-target ViewModels are `@MainActor @Observable final class` (class level); package types stay `nonisolated` with justified `@MainActor`
 - [ ] No `@MainActor` on Use Cases or Repository implementations
 - [ ] `Sendable` conformance on UseCase protocols and implementations
 - [ ] No `DispatchQueue.main.async` - use `@MainActor`
@@ -216,8 +216,8 @@ What's done well in this change:
 
 ### Architecture Checklist
 - [ ] No business logic in Views or ViewModels
-- [ ] ViewModels use `@Observable` (NO blanket `@MainActor`)
-- [ ] `@MainActor` only on specific methods that update UI-bound state
+- [ ] ViewModels use `@Observable`; `@MainActor` at class level in app targets
+- [ ] Package types stay `nonisolated`; `@MainActor` only where the API is UI-bound
 - [ ] Dependencies injected via protocols
 - [ ] Use Cases in Domain layer with `Sendable` conformance
 - [ ] Every UseCase has unit tests

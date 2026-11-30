@@ -71,7 +71,7 @@ Use for **ARC Labs projects** where consistency with studio standards is require
 - @Observable required (no ObservableObject)
 - ARCNavigation for navigation
 - Swift Testing (not XCTest)
-- 100% test coverage for packages
+- Test coverage: minimum 80% (packages and apps), target 100% (packages)
 
 ---
 

@@ -261,11 +261,14 @@ Color(.systemBackground)
 ### Localization
 
 ```swift
-// All user-facing text must use String(localized:)
-Text(String(localized: "welcome_message"))
+// A string literal in a view is localizable automatically
+Text("Welcome!")
 
-// Never hardcode strings
-// Text("Welcome!")  // BAD
+// Outside views
+let message = String(localized: "Welcome!")
+
+// Never wrap a view literal or hand-write an identifier key
+// Text(String(localized: "welcome_message"))  // BAD
 ```
 
 ## References

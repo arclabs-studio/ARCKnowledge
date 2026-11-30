@@ -12,7 +12,7 @@
 2. **Feature-Focused** - Apps implement business logic, not infrastructure
 3. **Package-Powered** - Leverage ARC Labs packages for infrastructure
 4. **User-First** - Prioritize UX over technical complexity
-5. **Quality-Conscious** - 60%+ test coverage target, 80% ideal
+5. **Quality-Conscious** - 80% minimum test coverage
 6. **Native-First** - Embrace Apple frameworks and design patterns
 
 ### App Goals
@@ -659,7 +659,7 @@ private extension HomeView {
 
 ### Coverage Requirements
 
-**Apps**: 60% minimum, 80% target
+**Apps**: 80% minimum. CI fails below it.
 
 ### What to Test
 
@@ -728,7 +728,7 @@ struct HomeViewModelTests {
 Before releasing a feature:
 
 ### Code Quality
-- [ ] 60%+ test coverage (target 80%)
+- [ ] 80%+ test coverage
 - [ ] All tests pass
 - [ ] SwiftLint passes
 - [ ] SwiftFormat applied
@@ -753,7 +753,7 @@ See [`ui-guidelines.md`](https://github.com/arclabs-studio/ARCKnowledge/blob/mai
 - [ ] VoiceOver labels on interactive elements
 - [ ] Dynamic Type supported
 - [ ] Dark/Light mode renders correctly
-- [ ] All strings use `String(localized:)`
+- [ ] All user-facing strings are localizable
 - [ ] English + Spanish translations provided
 
 ### Integration

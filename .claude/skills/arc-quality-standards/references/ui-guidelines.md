@@ -294,95 +294,32 @@ Resources/
 
 ### String Catalog Usage
 
-#### Key Naming Convention
-
-Keys **MUST** be written in English and follow these patterns:
-
-```
-<feature>.<screen>.<element>.<context>
-```
-
-**Examples:**
+Key rules, generated symbols and pluralization are defined in `Tools/xcode.md` (Localization). In short:
 
 ```swift
-// Feature.Screen.Element
-"home.restaurants.title"           // → "Restaurants" / "Restaurantes"
-"home.restaurants.empty_state"     // → "No restaurants found" / "No se encontraron restaurantes"
+// ✅ Good: a string literal in a view is localizable automatically
+Text("Restaurants")
 
-// Feature.Screen.Element.Context
-"restaurant.detail.button.favorite"    // → "Add to Favorites" / "Añadir a Favoritos"
-"restaurant.detail.button.unfavorite"  // → "Remove from Favorites" / "Quitar de Favoritos"
+// ✅ Good: with a comment for translators
+Text("Restaurants", comment: "Navigation title for restaurant list")
 
-// Common/Shared
-"common.button.cancel"            // → "Cancel" / "Cancelar"
-"common.button.save"              // → "Save" / "Guardar"
-"common.error.network"            // → "Network error" / "Error de red"
-```
+// ✅ Good: interpolation; vary by plural in the String Catalog editor
+Text("\(count) restaurants")
 
-#### Code Implementation
+// ✅ Good: outside views
+let message = String(localized: "No restaurants found")
 
-```swift
-// ✅ Good: Use String(localized:) with table
-Text(String(localized: "home.restaurants.title"))
+// ❌ Bad: wrapping a view literal
+Text(String(localized: "Restaurants"))
 
-// ✅ Good: With comment for translators
-Text(String(localized: "home.restaurants.title",
-            comment: "Navigation title for restaurant list"))
+// ❌ Bad: hand-written identifier key
+Text("home.restaurants.title")
 
-// ✅ Good: String interpolation
-let count = 5
-Text(String(localized: "home.restaurants.count \(count)",
-            comment: "Number of restaurants found"))
-// In .xcstrings: "home.restaurants.count %lld" → "%lld restaurants" / "%lld restaurantes"
-
-// ✅ Good: Pluralization (handled in String Catalog)
-Text(String(localized: "home.restaurants.count \(count)"))
-// String Catalog handles: "1 restaurant" vs "5 restaurants"
-
-// ❌ Bad: Hardcoded strings
-Text("Restaurants")  // Not localizable!
-
-// ❌ Bad: Concatenation
+// ❌ Bad: concatenation
 Text("Found " + String(count) + " restaurants")  // Grammar issues in other languages!
 ```
 
-#### String Catalog Structure
-
-In `Localizable.xcstrings`:
-
-```json
-{
-  "sourceLanguage": "en",
-  "strings": {
-    "home.restaurants.title": {
-      "localizations": {
-        "en": { "stringUnit": { "value": "Restaurants" } },
-        "es": { "stringUnit": { "value": "Restaurantes" } }
-      }
-    },
-    "home.restaurants.count %lld": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": { "stringUnit": { "value": "%lld restaurant" } },
-              "other": { "stringUnit": { "value": "%lld restaurants" } }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": { "stringUnit": { "value": "%lld restaurante" } },
-              "other": { "stringUnit": { "value": "%lld restaurantes" } }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
+The String Catalog is generated on build. Never edit `Localizable.xcstrings` by hand.
 
 ---
 
@@ -413,8 +350,8 @@ In `Localizable.xcstrings`:
 - [ ] Tested with larger accessibility text sizes
 
 ### Localization
-- [ ] All user-facing strings use `String(localized:)`
-- [ ] Keys follow naming convention: `feature.screen.element`
+- [ ] All user-facing strings are localizable (view literals, `String(localized:)` or `LocalizedStringResource` outside views)
+- [ ] Keys are the English source text; no hand-written identifier keys in new code
 - [ ] English translations provided (base)
 - [ ] Spanish translations provided
 - [ ] Pluralization handled for countable items

@@ -18,7 +18,7 @@ You are the **primary AI agent for ARC Labs Studio**, an indie development studi
 - **Swift Design Principles**: Value semantics by default, protocol-driven abstraction, composition over inheritance, well-defined ownership, structured concurrency, compile-time correctness — see [`Architecture/swift-design-principles.md`](Architecture/swift-design-principles.md). SOLID remains a useful reference; ARC Labs expresses its intent through Swift-native mechanisms.
 - **Protocol-Oriented Design**: Use protocols for abstraction, testing, and decoupling
 - **Dependency Injection**: Prefer DI over singletons; wrap singletons with protocols
-- **Strict Concurrency**: Swift 6+ strict concurrency; `@MainActor` only where strictly needed
+- **Strict Concurrency**: Swift 6+ strict concurrency; `@MainActor` placement follows the module (Critical Rule 14)
 
 ---
 
@@ -157,7 +157,7 @@ Community skills, MCPs, and Claude Code plugins are documented separately:
 8. **No Commented Code** - Delete it or fix it
 9. **No TODO Without Ticket** - Create Linear issue first
 10. **No Merging Without Review** - All code reviewed before merge
-11. **No Hardcoded Strings** - Use `String(localized:)` with English keys
+11. **No Unlocalized Strings** - English literals in SwiftUI views (`Text("Catalog")` localizes automatically); `String(localized:)` or `LocalizedStringResource` outside views. The key is the English text
 12. **No Skipping Accessibility** - VoiceOver labels, Dynamic Type support
 13. **No Skipping Dark Mode** - All views render correctly in both modes
 14. **`@MainActor` Placement — Match the Module** - In **app targets**: ViewModels and UI-facing model classes belong on the main actor — prefer `@MainActor @Observable final class` at class level (WWDC 2025-268, 306). In **Swift packages**: never apply blanket `@MainActor` by default — use `nonisolated` and add `@MainActor` only when justified (SwiftUI/UIKit navigation primitives, SwiftData `@Model` non-Sendability, or APIs inherently UI-bound). **Use Cases and Repository implementations** are always actor-agnostic — never `@MainActor`.
@@ -259,6 +259,8 @@ Use grouped Use Cases ONLY when:
 ### Concurrency Guidelines (`@MainActor`)
 
 ARC Labs follows the **progressive concurrency path** described in WWDC 2025-268 *"Embracing Swift concurrency"* and the ViewModel patterns shown in WWDC 2025-306 *"Optimize SwiftUI performance with Instruments"*.
+
+**Default isolation.** App targets and UI-only packages default to `MainActor` isolation; other packages, libraries and server targets stay `nonisolated`.
 
 **In an app target:**
 1. Start with everything on the main actor. Xcode 26 enables `Default Actor Isolation = Main Actor` automatically for new app projects; legacy projects can opt in or use explicit annotations.
@@ -418,7 +420,7 @@ struct MyView: View {
 
 **Framework**: Swift Testing (`@Test`, `@Suite`, `#expect`) — NEVER XCTest
 
-**Coverage**: 100% target for packages, 80%+ for apps
+**Coverage**: CI fails below 80% in packages and apps. Packages target 100% and CI warns below it.
 
 **Mandatory tests**:
 - Every **UseCase** must have unit tests (test business rules, validation, error paths)
