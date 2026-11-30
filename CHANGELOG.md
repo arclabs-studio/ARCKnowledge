@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Baseline raised to iOS 26, Swift 6.2 and Xcode 26** — package manifest templates use `swift-tools-version: 6.2` and `.v26` platforms; README, DocC and review templates state iOS 26.0+ / Swift 6.2+ / Xcode 26.0+; the Xcode deployment target is 26.0. Existing packages and apps on tools 6.0+ and iOS 18 stay valid until they migrate. CI runner images, Xcode paths and simulator names in the examples are unchanged and follow the ARCDevTools workflows.
+- **Coverage rule unified** — every guide and skill now states the same rule: CI fails below 80% in packages and apps; packages target 100% and CI warns below it. Replaces the previous figures (60% minimum for apps, 100% required for packages).
+- **`@MainActor` guidance aligned with Critical Rule 14** — removed the remaining "per-method only" statements in `CLAUDE.md`, `Layers/presentation.md`, `arc-final-review` and `arc-swift-architecture`. App-target ViewModels are `@MainActor` at class level; package types stay `nonisolated` with justified `@MainActor`. App targets and UI-only packages default to `MainActor` isolation.
+- **Localization keys follow Apple's String Catalog guidance** — the key is the English source text and view literals are not wrapped in `String(localized:)`. Identifier keys exist only as Xcode-generated symbols. Existing apps keep their keys and do not migrate.
+
+### Removed
+
+- **Dot-notation key convention** (`feature.screen.element`), the hand-written `Localizable.xcstrings` JSON examples, the `NSLocalizedString` examples and the SwiftGen recommendation in `Tools/xcode.md` and `Quality/ui-guidelines.md`.
 
 ## [1.0.0] - 2026-08-20
 
