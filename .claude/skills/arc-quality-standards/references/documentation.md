@@ -180,9 +180,9 @@ Full documentation is available at [arclabs.github.io/ARCStorage](https://arclab
 
 ## Requirements
 
-- iOS 17.0+
-- Swift 6.0+
-- Xcode 16.0+
+- iOS 26.0+
+- Swift 6.2+
+- Xcode 26.0+
 
 ## License
 

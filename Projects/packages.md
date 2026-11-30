@@ -148,8 +148,12 @@ ARCPackageName/
 
 This template includes the main library, tests, and demo app (isolated from production exports):
 
+> **Baseline.** New packages use `swift-tools-version: 6.2` or later and iOS 26 (`.v26` requires
+> tools 6.2). Existing packages on tools 6.0+ and iOS 18 stay valid until they migrate;
+> `arc-package-validator` reports them as warnings. Below tools 6.0 or iOS 18 is an error.
+
 ```swift
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 import PackageDescription
 
 let package = Package(
@@ -158,10 +162,10 @@ let package = Package(
     // MARK: - Platforms
 
     platforms: [
-        .iOS(.v17),
-        .macOS(.v14),
-        .watchOS(.v10),
-        .tvOS(.v17)
+        .iOS(.v26),
+        .macOS(.v26),
+        .watchOS(.v26),
+        .tvOS(.v26)
     ],
 
     // MARK: - Products
@@ -248,9 +252,9 @@ Every package **MUST** include:
 
 ## Requirements
 
-- iOS 17.0+ / macOS 14.0+ / watchOS 10.0+ / tvOS 17.0+
-- Swift 6.0+
-- Xcode 16.0+
+- iOS 26.0+ / macOS 26.0+ / watchOS 26.0+ / tvOS 26.0+
+- Swift 6.2+
+- Xcode 26.0+
 
 ## Installation
 
@@ -624,8 +628,8 @@ Demo application for ARCPackageName.
 
 ## Requirements
 
-- Xcode 16.0+
-- iOS 17.0+
+- Xcode 26.0+
+- iOS 26.0+
 
 ## Running the Example
 

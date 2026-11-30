@@ -62,7 +62,7 @@ FavRes/
 
 #### Deployment Info
 ```
-iOS Deployment Target: 17.0
+iOS Deployment Target: 26.0
 Supported Destinations: iPhone, iPad
 Device Orientation:
   - Portrait
@@ -73,7 +73,7 @@ Requires Full Screen: No (for iPad multitasking)
 ```
 
 **Rationale**:
-- iOS 17.0+ enables modern frameworks (SwiftData, Observation, etc.)
+- iOS 26.0+ is the baseline for new apps (Liquid Glass, current SwiftUI and SwiftData APIs). Existing apps keep their deployment target until they migrate
 - iPad support expands market reach
 - Flexible orientation improves UX
 

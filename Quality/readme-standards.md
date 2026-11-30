@@ -51,7 +51,7 @@ Key feature 1 • Key feature 2 • Key feature 3 • Key feature 4
 ## 📋 Requirements
 
 - **Swift:** 6.0+
-- **Platforms:** iOS 17.0+ / macOS 14.0+ / watchOS 10.0+ / tvOS 17.0+
+- **Platforms:** iOS 26.0+ / macOS 26.0+ / watchOS 26.0+ / tvOS 26.0+
 - **Xcode:** 16.0+
 - **Tools:** [Any required tools like SwiftLint, SwiftFormat, etc.]
 

@@ -10,7 +10,7 @@
 
 AI tools like Claude Code, GitHub Copilot, and ChatGPT are powerful development assistants, but they often generate code that needs refinement. This guide covers the most common issues to watch for and how to fix them to maintain ARC Labs' quality standards.
 
-**Target Platform**: iOS 17.0+ (Swift 6.0+)
+**Target Platform**: iOS 26.0+ (Swift 6.2+; existing code on Swift 6.0+ and iOS 18 stays valid until it migrates)
 
 ---
 
@@ -687,7 +687,7 @@ List(items)
 // ✅ Specific
 "Create a SwiftUI List view using @Observable for state management,
 navigationDestination for navigation, and Dynamic Type for fonts.
-Target iOS 17+. Follow ARC Labs architecture with MVVM pattern."
+Target iOS 26+. Follow ARC Labs architecture with MVVM pattern."
 ```
 
 ### Iterative Refinement
@@ -718,7 +718,7 @@ Architecture:
 - Clean Architecture layers
 
 Technical:
-- iOS 17+ target
+- iOS 26+ target
 - Swift 6 concurrency
 - SwiftData for persistence
 - Dynamic Type support

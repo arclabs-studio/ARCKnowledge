@@ -5,6 +5,12 @@ All notable changes to ARCKnowledge will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Baseline raised to iOS 26, Swift 6.2 and Xcode 26** — package manifest templates use `swift-tools-version: 6.2` and `.v26` platforms; README, DocC and review templates state iOS 26.0+ / Swift 6.2+ / Xcode 26.0+; the Xcode deployment target is 26.0. Existing packages and apps on tools 6.0+ and iOS 18 stay valid until they migrate. CI runner images, Xcode paths and simulator names in the examples are unchanged and follow the ARCDevTools workflows.
+
 ## [1.0.0] - 2026-08-20
 
 First public release of **ARCKnowledge**.
