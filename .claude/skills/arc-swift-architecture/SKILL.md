@@ -293,7 +293,7 @@ For complete patterns, examples, and guidelines:
 - Global singletons without protocol abstraction
 - Direct navigation without Router (NavigationLink, .sheet)
 - Reverse dependencies (Domain importing Presentation/Data)
-- Blanket `@MainActor` on entire classes (apply per-method)
+- Blanket `@MainActor` on package classes that could be `nonisolated` or an `actor` (app-target ViewModels are `@MainActor` at class level)
 - `@MainActor` on Use Cases or Repository implementations
 - Private methods inside type body (use `private extension` instead)
 
@@ -312,7 +312,7 @@ User says: "Design the architecture for a restaurant search feature"
 User says: "Review this ViewModel for architecture issues"
 
 1. Check for business logic (filtering, validation) — should be in UseCase
-2. Check `@MainActor` usage — per-method only, not blanket
+2. Check `@MainActor` usage — class level in app targets; `nonisolated` with justified `@MainActor` in packages
 3. Check dependencies — protocols, not concrete types
 4. Check private methods — must be in `private extension`
 5. Result: List of violations with recommended fixes

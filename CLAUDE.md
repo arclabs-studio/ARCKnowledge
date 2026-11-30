@@ -18,7 +18,7 @@ You are the **primary AI agent for ARC Labs Studio**, an indie development studi
 - **Swift Design Principles**: Value semantics by default, protocol-driven abstraction, composition over inheritance, well-defined ownership, structured concurrency, compile-time correctness — see [`Architecture/swift-design-principles.md`](Architecture/swift-design-principles.md). SOLID remains a useful reference; ARC Labs expresses its intent through Swift-native mechanisms.
 - **Protocol-Oriented Design**: Use protocols for abstraction, testing, and decoupling
 - **Dependency Injection**: Prefer DI over singletons; wrap singletons with protocols
-- **Strict Concurrency**: Swift 6+ strict concurrency; `@MainActor` only where strictly needed
+- **Strict Concurrency**: Swift 6+ strict concurrency; `@MainActor` placement follows the module (Critical Rule 14)
 
 ---
 
@@ -259,6 +259,8 @@ Use grouped Use Cases ONLY when:
 ### Concurrency Guidelines (`@MainActor`)
 
 ARC Labs follows the **progressive concurrency path** described in WWDC 2025-268 *"Embracing Swift concurrency"* and the ViewModel patterns shown in WWDC 2025-306 *"Optimize SwiftUI performance with Instruments"*.
+
+**Default isolation.** App targets and UI-only packages default to `MainActor` isolation; other packages, libraries and server targets stay `nonisolated`.
 
 **In an app target:**
 1. Start with everything on the main actor. Xcode 26 enables `Default Actor Isolation = Main Actor` automatically for new app projects; legacy projects can opt in or use explicit annotations.

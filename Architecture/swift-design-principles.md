@@ -542,7 +542,7 @@ func loadData() async {
 - **WWDC 2021, Session 10194** — Explore structured concurrency in Swift — TaskGroup, async/await
 - **WWDC 2022, Session 110352** — Eliminate data races using Swift Concurrency — actor model
 - **WWDC 2023, Session 10149** — Discover Observation in Swift — `@Observable` macro
-- **WWDC 2025, Session 268** — Progressive concurrency adoption — `@MainActor` per-method pattern
+- **WWDC 2025, Session 268** — Progressive concurrency adoption — start on the main actor, move work off it when needed
 
 ### Swift Evolution Proposals
 

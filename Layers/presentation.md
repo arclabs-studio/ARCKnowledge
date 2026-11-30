@@ -988,7 +988,7 @@ final class UserRepositoryImpl: UserRepositoryProtocol {
 ### ViewModels
 - [ ] State is `private(set)`
 - [ ] Dependencies injected via init
-- [ ] Uses `@Observable`; `@MainActor` on specific methods only
+- [ ] Uses `@Observable`; `@MainActor` at class level in app targets, `nonisolated` with justified `@MainActor` in packages
 - [ ] User actions prefixed with "on"
 - [ ] Calls Use Cases (not Repositories directly)
 - [ ] Tells Router to navigate (doesn't navigate itself)
