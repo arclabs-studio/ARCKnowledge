@@ -238,7 +238,7 @@ Great question! Let me outline the trade-offs:
 
 **Option A: SwiftData**
 ✅ Best when:
-- iOS 17+ only (which matches your deployment target)
+- iOS 26+ only (which matches your deployment target)
 - Want modern Swift-first API
 - Prefer property wrappers (@Model, @Query)
 - Want CloudKit sync with less boilerplate
@@ -261,7 +261,7 @@ Great question! Let me outline the trade-offs:
 - More boilerplate for CloudKit
 
 **My Recommendation**: SwiftData
-**Reasoning**: Given your iOS 17+ target, modern codebase, and preference for native Swift patterns, SwiftData aligns better with ARC Labs philosophy.
+**Reasoning**: Given your iOS 26+ target, modern codebase, and preference for native Swift patterns, SwiftData aligns better with ARC Labs philosophy.
 
 **Would you like to proceed with SwiftData?**
 
