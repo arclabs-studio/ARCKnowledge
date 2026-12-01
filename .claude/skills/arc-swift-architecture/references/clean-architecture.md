@@ -554,7 +554,7 @@ struct UserDTO: Codable, Sendable {
             name: name,
             avatarURL: avatarUrl.flatMap(URL.init(string:)),
             isActive: isActive,
-            createdAt: ISO8601DateFormatter().date(from: createdAt) ?? Date()
+            createdAt: (try? Date(createdAt, strategy: .iso8601)) ?? Date()
         )
     }
     

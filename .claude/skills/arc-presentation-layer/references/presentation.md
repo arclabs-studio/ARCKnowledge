@@ -327,9 +327,7 @@ final class UserProfileViewModel {
     
     var memberSinceText: String {
         guard let user = user else { return "N/A" }
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        return formatter.string(from: user.createdAt)
+        return user.createdAt.formatted(date: .abbreviated, time: .omitted)
     }
     
     var canEditProfile: Bool {

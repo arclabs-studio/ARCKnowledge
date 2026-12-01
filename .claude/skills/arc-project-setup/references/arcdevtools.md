@@ -594,8 +594,8 @@ custom_rules:
 
 ```swift
 // Disable for next line
-// swiftlint:disable:next force_cast
-let value = object as! MyType
+// swiftlint:disable:next identifier_name
+let x = point.x
 
 // Disable for section
 // swiftlint:disable line_length

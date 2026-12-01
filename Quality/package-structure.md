@@ -199,10 +199,8 @@ Tests/
         ├── Mocks/
         │   ├── MockLogDestination.swift
         │   └── MockStorageProvider.swift
-        ├── Fixtures/
-        │   └── TestData.swift
-        └── Extensions/
-            └── XCTestCase+Helpers.swift
+        └── Fixtures/
+            └── TestData.swift
 ```
 
 ### Convenciones de Nomenclatura

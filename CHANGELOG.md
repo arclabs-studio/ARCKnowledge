@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Localization keys follow Apple's String Catalog guidance** — the key is the English source text and view literals are not wrapped in `String(localized:)`. Identifier keys exist only as Xcode-generated symbols. Existing apps keep their keys and do not migrate.
 - **The system owns the app language** — `Quality/localization.md` and `arc-localization` now state the standard for new apps: no in-app language picker, `LocalizedStringResource` for text exposed outside views, and `bundle: #bundle` with an own String Catalog in packages. In-app language switching (`LanguageManager`, `nameKey`, `String(localized:locale:)` navigation titles) is marked as legacy for apps that already use it.
 
+### Fixed
+
+- **Examples no longer use forbidden APIs** — code samples now use `.formatted()` instead of `DateFormatter` and `String(format:)`, and `Date(_:strategy:)` instead of `ISO8601DateFormatter`. The forbidden-API table points to typed notification observers first, and the `didBecomeActive` sample uses `scenePhase`. The test tree no longer lists `XCTestCase+Helpers.swift`, and the SwiftLint inline-disable sample no longer shows a force cast.
+- **Package manifest template** — removed the redundant `.enableUpcomingFeature("StrictConcurrency")`; `swiftLanguageModes: [.v6]` already enables complete checking.
+- **`ci_scripts/` location** — `Tools/xcode.md` and `arc-xcode-cloud` now place the folder next to the `.xcodeproj` or `.xcworkspace`, as Xcode Cloud requires.
+
 ### Removed
 
 - **Dot-notation key convention** (`feature.screen.element`), the hand-written `Localizable.xcstrings` JSON examples, the `NSLocalizedString` examples and the SwiftGen recommendation in `Tools/xcode.md` and `Quality/ui-guidelines.md`.
