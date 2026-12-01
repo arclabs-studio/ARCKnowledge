@@ -2,9 +2,9 @@
 name: arc-localization
 description: |
   Localization standards for ARC Labs Studio apps and packages.
-  Covers in-app locale switching, String Catalogs, nameKey pattern for domain entities,
-  LocalizedStringKey vs String(localized:), navigation title localization, and
-  LanguageManager pattern. Use when "localizing strings", "adding translations",
+  Covers the standard for new apps (the system owns the app language) and the legacy
+  in-app locale switching patterns: nameKey for domain entities, LocalizedStringKey vs
+  String(localized:), navigation title localization, and LanguageManager. Use when "localizing strings", "adding translations",
   "fixing locale switching", "language picker", or "string catalog".
 user-invocable: true
 metadata:
@@ -14,7 +14,21 @@ metadata:
 
 # ARC Labs Studio - Localization
 
-## Quick Decision Tree
+## Standard (New Apps and New Package Code)
+
+New apps do not ship an in-app language picker. People choose the app language in the system settings.
+
+- Follow the key and API rules in `Tools/xcode.md` (Localization): English literals in views, `String(localized:)` outside views.
+- No `LanguageManager`, no `.environment(\.locale, …)` override at the app root, and no writes to `AppleLanguages`.
+- A type outside a view that exposes user-facing text returns `LocalizedStringResource`. Domain entities can do this without importing SwiftUI, because the type belongs to Foundation.
+- A package that contains user-facing strings ships its own String Catalog and passes `bundle: #bundle` to every localizable API.
+- Navigation titles take a plain literal: `.navigationTitle("Favorites")`.
+
+## Legacy: In-App Language Switching
+
+Everything below applies only to apps that already switch language at runtime, such as FavRes. They keep these patterns and do not migrate.
+
+### Quick Decision Tree
 
 ```
 What are you localizing?
@@ -27,13 +41,13 @@ What are you localizing?
 └── Menu item subtitle → String(localized:locale:) via ViewModel helper
 ```
 
-## Core Principle
+### Core Principle
 
 > **Packages are text-agnostic. Apps own all strings.**
 
 Packages use `LocalizedStringKey`. Apps provide translations via `.xcstrings`.
 
-## The Two-System Problem
+### The Two-System Problem
 
 | API | Resolves Against | Immediate? |
 |-----|-----------------|------------|
@@ -41,16 +55,16 @@ Packages use `LocalizedStringKey`. Apps provide translations via `.xcstrings`.
 | `String(localized:)` | `Locale.current` (process) | No (cold restart) |
 | `String(localized:locale:)` | Explicit Locale | Yes (with @Environment) |
 
-## Key Patterns
+### Key Patterns
 
-### Navigation Titles
+#### Navigation Titles
 ```swift
 @Environment(\.locale) private var locale
 // ...
 .navigationTitle(String(localized: "Favorites", locale: locale))
 ```
 
-### Domain Entity nameKey
+#### Domain Entity nameKey
 ```swift
 // Domain layer (no SwiftUI)
 var nameKey: String { "Italian" }
@@ -59,7 +73,7 @@ var nameKey: String { "Italian" }
 Text(LocalizedStringKey(cuisineType.nameKey))
 ```
 
-### Package Enums
+#### Package Enums
 ```swift
 public var title: LocalizedStringKey {
     switch self {

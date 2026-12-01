@@ -2,11 +2,47 @@
 
 **Comprehensive localization standards for ARC Labs Studio apps and packages.**
 
-All ARC Labs apps **MUST** implement these standards for in-app locale switching support.
+---
+
+## Standard: The System Owns the App Language
+
+New apps do not ship an in-app language picker. People choose the language of each app in the system settings, as Apple describes: "On iOS and iPadOS, people can select their preferred language for your app independent of their device language" ([Localization](https://developer.apple.com/localization/)).
+
+Rules for new apps and new package code:
+
+- Follow the key and API rules in `Tools/xcode.md` (Localization): English literals in views, `String(localized:)` outside views.
+- No `LanguageManager`, no `.environment(\.locale, …)` override at the app root, and no writes to `AppleLanguages`.
+- A type outside a view that exposes user-facing text returns `LocalizedStringResource`. Domain entities can do this without importing SwiftUI, because the type belongs to Foundation.
+- A package that contains user-facing strings ships its own String Catalog and passes `bundle: #bundle` to every localizable API.
+- Navigation titles take a plain literal: `.navigationTitle("Favorites")`.
+
+```swift
+// Domain/Entities/CuisineType.swift
+enum CuisineType: String, Codable, CaseIterable {
+    case italian, japanese, mexican
+
+    var name: LocalizedStringResource {
+        switch self {
+        case .italian: "Italian"
+        case .japanese: "Japanese"
+        case .mexican: "Mexican"
+        }
+    }
+}
+
+// Presentation
+Text(cuisineType.name)
+```
 
 ---
 
-## Core Principle
+## Legacy: In-App Language Switching
+
+Apps that already switch language at runtime, such as FavRes, keep the patterns in the rest of this document and do not migrate. Do not introduce these patterns in a new app or in new package code: they exist only because a runtime override of `\.locale` does not reach every API.
+
+---
+
+## Core Principle (Legacy)
 
 > **Packages are text-agnostic. Apps own all user-facing strings.**
 
