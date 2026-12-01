@@ -33,7 +33,7 @@ Before setting up Xcode Cloud, verify all four items:
 
 ## ci_scripts/ Setup
 
-Xcode Cloud auto-detects scripts in `ci_scripts/` at the **project root** (same level as `.gitignore`). Scripts must be **executable**.
+Xcode Cloud auto-detects scripts in `ci_scripts/` **next to the `.xcodeproj` or `.xcworkspace`**. That is the repository root only when the project lives there. Scripts must be **executable**.
 
 ### Copy from ARCDevTools templates
 
@@ -56,7 +56,7 @@ git commit -m "feat(ci): add Xcode Cloud ci_scripts"
 ### Common mistake: scripts not running
 
 If scripts are not being picked up by Xcode Cloud:
-1. Confirm `ci_scripts/` is at the **project root** (not inside an app subfolder)
+1. Confirm `ci_scripts/` sits next to the `.xcodeproj` or `.xcworkspace`
 2. Confirm scripts have the executable bit: `ls -la ci_scripts/`
 3. If missing: `chmod +x ci_scripts/*.sh && git add -u && git commit -m "fix(ci): make scripts executable"`
 
@@ -137,7 +137,7 @@ If a submodule requires access, add the submodule's repository URL as well.
 | Issue | Likely Cause | Fix |
 |-------|-------------|-----|
 | SPM resolution fails | `Package.resolved` missing or private dep not authorized | Commit `Package.resolved`; add repo in ASC → Additional Repositories |
-| `ci_post_clone.sh` not running | Script not executable or wrong directory | `chmod +x ci_scripts/*.sh` and commit; confirm `ci_scripts/` is at project root |
+| `ci_post_clone.sh` not running | Script not executable or wrong directory | `chmod +x ci_scripts/*.sh` and commit; confirm `ci_scripts/` sits next to the `.xcodeproj` or `.xcworkspace` |
 | Code signing fails on archive | No distribution certificate or profile | Enable Automatic Signing in workflow's Archive action |
 | Build times out | First run downloads iOS runtime (~5-10 min extra) | Expected on first build; subsequent runs are faster |
 | Workflow not triggering on PR | Branch filter mismatch or webhook not connected | Edit workflow Start Condition; verify SCM integration in Xcode Cloud settings |

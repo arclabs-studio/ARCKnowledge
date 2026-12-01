@@ -56,9 +56,11 @@ let s = date.formatted(.dateTime.year().month().day())
 // withAnimation() -> arcWithAnimation() [ARC Labs apps]
 arcWithAnimation { state = .loaded }
 
-// NotificationCenter.addObserver(selector:) -> .onReceive
-.onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-    refresh()
+// NotificationCenter.addObserver(selector:) -> SwiftUI state, else typed observers
+@Environment(\.scenePhase) private var scenePhase
+
+.onChange(of: scenePhase) { _, newPhase in
+    if newPhase == .active { refresh() }
 }
 
 // Completion handlers -> async/await

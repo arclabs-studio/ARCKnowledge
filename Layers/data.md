@@ -636,7 +636,7 @@ func toDomain() -> User {
     User(
         id: UUID(uuidString: id) ?? UUID(),  // Safe UUID conversion
         email: email,
-        createdAt: ISO8601DateFormatter().date(from: createdAt) ?? Date()  // Safe date conversion
+        createdAt: (try? Date(createdAt, strategy: .iso8601)) ?? Date()  // Safe date conversion
     )
 }
 ```

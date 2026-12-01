@@ -337,7 +337,7 @@ struct Restaurant: Identifiable, Equatable, Sendable {
     let isFavorite: Bool
     
     var displayRating: String {
-        String(format: "%.1f", rating)
+        rating.formatted(.number.precision(.fractionLength(1)))
     }
     
     var displayPrice: String {

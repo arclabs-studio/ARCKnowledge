@@ -169,7 +169,7 @@ extension UserDTO {
              email: email,
              name: name,
              avatarURL: avatarUrl.flatMap { URL(string: $0) },
-             createdAt: ISO8601DateFormatter().date(from: createdAt) ?? Date())
+             createdAt: (try? Date(createdAt, strategy: .iso8601)) ?? Date())
     }
 
     static func fromDomain(_ user: User) -> UserDTO {

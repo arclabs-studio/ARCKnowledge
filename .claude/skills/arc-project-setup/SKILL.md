@@ -47,10 +47,7 @@ let package = Package(
                 dependencies: [
                     .product(name: "ARCLogger", package: "ARCLogger")
                 ],
-                path: "Sources/ARCPackageName",
-                swiftSettings: [
-                    .enableUpcomingFeature("StrictConcurrency")
-                ]),
+                path: "Sources/ARCPackageName"),
         .testTarget(name: "ARCPackageNameTests",
                     dependencies: ["ARCPackageName"],
                     path: "Tests/ARCPackageNameTests")

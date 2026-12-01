@@ -84,7 +84,7 @@ struct Restaurant: Identifiable, Equatable {
     
     /// Returns a formatted rating string (e.g., "4.5")
     var displayRating: String {
-        String(format: "%.1f", rating)
+        rating.formatted(.number.precision(.fractionLength(1)))
     }
     
     /// Returns price level as dollar signs (e.g., "$$")
