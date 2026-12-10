@@ -13,7 +13,7 @@ Rules for new apps and new package code:
 - Follow the key and API rules in `Tools/xcode.md` (Localization): English literals in views, `String(localized:)` outside views.
 - No `LanguageManager`, no `.environment(\.locale, …)` override at the app root, and no writes to `AppleLanguages`.
 - A type outside a view that exposes user-facing text returns `LocalizedStringResource`. Domain entities can do this without importing SwiftUI, because the type belongs to Foundation.
-- A package that contains user-facing strings ships its own String Catalog and passes `bundle: #bundle` to every localizable API.
+- A package ships its own String Catalog only for generic strings whose wording is the same in every app (`Cancel`, `Retry`, `Sign in with Google`), and passes `bundle: #bundle` to every localizable API that reads them. Text that an app may word differently enters the package as a `LocalizedStringResource` parameter supplied by the app. A package never relies on a key that the app must add to its own catalog.
 - Navigation titles take a plain literal: `.navigationTitle("Favorites")`.
 
 ```swift
