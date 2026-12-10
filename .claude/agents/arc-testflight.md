@@ -5,7 +5,7 @@ description: |
   TestFlight", "add testers", "update beta release notes", or "distribute beta".
   Orchestrates tag → push → Xcode Cloud → TestFlight group attachment. Distinct
   from arc-release-orchestrator which handles code/PR — this handles distribution only.
-model: claude-haiku-4-5-20251001
+model: haiku
 tools:
   - Read
   - Glob
@@ -51,7 +51,7 @@ Use `mcp__cupertino__search` if you need to verify `xcodebuild`/Xcode Cloud beha
 
 ### Step 2: If Xcode Cloud Isn't Set Up Yet
 
-If the target repo has no Beta workflow configured (`ls -la .xcode/workflows/` shows nothing, or `git push` of a `beta/*` tag produces no Xcode Cloud run), do not fall back to a manual local archive — that path is unsupported and unmaintained for this agent. Instead:
+If the target repo has no Beta workflow configured (`git push` of a `beta/*` tag produces no Xcode Cloud run — workflows are stored in App Store Connect, not in the repo, so there is no file to check), do not fall back to a manual local archive — that path is unsupported and unmaintained for this agent. Instead:
 
 1. Report that the Beta workflow is missing
 2. Walk the user through the one-time setup documented in the `arc-testflight` skill ("Xcode Cloud Beta Workflow Setup" section — Report Navigator → Manage Workflows → tag pattern `beta/*` → Archive + TestFlight Internal Testing post-action)
@@ -70,7 +70,7 @@ Use the skill's Step 7 report format exactly — do not invent a different summa
 ## Hard Constraints
 
 - **No production deployment** — TestFlight only; App Store submission is a separate manual step
-- **No code modifications** — this agent is distribution-only; code changes go through `arc-swift-tdd` and `arc-release-orchestrator`
+- **No code modifications** — this agent is distribution-only; code changes are made outside this agent (tests first via `arc-test-engineer`) and released through `arc-release-orchestrator`
 - **Follow the skill's confirmation gates exactly** — plan confirmation before tagging, and the single confirmation before `asc builds add-groups`. Do not add unattended App Store Connect writes and do not add extra prompts beyond what the skill specifies.
 - **No manual local archive/export/altool fallback** — if Xcode Cloud isn't configured, guide the user through setup (Step 2) rather than improvising an `xcodebuild archive` / `xcrun altool` path
 - **Git tag/push only** — the agent creates and pushes the `beta/*` tag as directed by the skill; it does not commit application code changes

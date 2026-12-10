@@ -42,33 +42,13 @@ Full policy, trigger phrases, and recovery flows live in `ARCAgentStack/skills/m
 
 ---
 
-## The 12 ARC Labs Agents
+## The 10 ARC Labs Agents
 
-### `arc-swift-tdd`
-**Implements features using strict TDD** — writes Swift Testing test suites before any production code.
-
-| | |
-|--|--|
-| **Model** | claude-sonnet-4-6 |
-| **Read-only** | No |
-| **Triggers** | "Implement a feature", "write tests first", "create a UseCase", "create a ViewModel", "add a Repository" |
-
-Skills invoked dynamically: `arc-tdd-patterns`, `arc-swift-architecture`, `arc-presentation-layer`, `arc-data-layer`, `swiftui-expert-skill`, `swiftui-liquid-glass`, `swiftdata-pro`, `swift-concurrency`, `axiom:axiom-swift-testing`
-
----
-
-### `arc-swift-reviewer`
-**Delegated code reviewer** — evaluates code against 9 ARC Labs domains and produces a structured report.
-
-| | |
-|--|--|
-| **Model** | claude-sonnet-4-6 |
-| **Read-only** | Yes |
-| **Triggers** | "Review this code", "pre-merge review", "check for architecture violations", "audit this file", "review before I commit" |
-
-Skills invoked dynamically: `arc-quality-standards`, `swiftui-expert-skill`, `swift-concurrency`, `swiftdata-pro`, `axiom:axiom-hig`, `axiom:axiom-ios-accessibility`, `localization`
-
-> **Distinction**: For guided review where you conduct the review with Claude's help, use the `/arc-final-review` skill instead.
+> **TDD and review checkpoints.** Writing failing tests before a feature is the job of
+> `arc-test-engineer`, and the compliance review that gates a work unit is
+> `arc-constitution-review`. Both ship in ARCAgentStack and are named by the constitution.
+> The former `arc-swift-tdd` and `arc-swift-reviewer` agents were retired in their favour.
+> For a guided review that you conduct with Claude's help, use the `/arc-final-review` skill.
 
 ---
 
@@ -77,11 +57,11 @@ Skills invoked dynamically: `arc-quality-standards`, `swiftui-expert-skill`, `sw
 
 | | |
 |--|--|
-| **Model** | claude-sonnet-4-6 |
+| **Model** | sonnet |
 | **Read-only** | No |
 | **Triggers** | "Build failed", "BUILD FAILED", Sendable violation, actor-isolated error, "no such module", test failures, pasted Xcode errors |
 
-Skills invoked dynamically: `swift-concurrency`, `axiom:axiom-swift-concurrency`, `axiom:axiom-ios-build`, `axiom:axiom-xcode-debugging`, `swiftdata-pro`, `axiom:axiom-swiftdata`, `axiom:axiom-swift-testing`
+Skills invoked dynamically: `arc-mcp-xcode`, `swift-concurrency-strict`, `axiom:axiom-concurrency`, `axiom:axiom-build`, `swiftdata-architecture`, `swiftdata-pro`, `swift-testing-doctrine`, `axiom:axiom-testing`
 
 ---
 
@@ -90,7 +70,7 @@ Skills invoked dynamically: `swift-concurrency`, `axiom:axiom-swift-concurrency`
 
 | | |
 |--|--|
-| **Model** | claude-haiku-4-5-20251001 |
+| **Model** | haiku |
 | **Read-only** | No |
 | **Triggers** | "Add a Swift package", "add a dependency", "update SPM", "resolve package conflict", "fix Package.swift", "add a new target" |
 
@@ -103,7 +83,7 @@ Skills invoked dynamically: `arc-project-setup`, `axiom:axiom-xcode-mcp`
 
 | | |
 |--|--|
-| **Model** | claude-haiku-4-5-20251001 |
+| **Model** | haiku |
 | **Read-only** | Yes |
 | **Triggers** | "Where is X implemented?", "find all ViewModels", "map the architecture", "trace the data flow for", "what calls this function?", "show me the dependency graph" |
 
@@ -116,7 +96,7 @@ No skills invoked — lightweight by design for speed.
 
 | | |
 |--|--|
-| **Model** | claude-haiku-4-5-20251001 |
+| **Model** | haiku |
 | **Read-only** | No |
 | **Triggers** | "Start working on FVRS-[N]", "scaffold ticket ARC-[N]", "set up tests for [issue ID]" |
 
@@ -129,7 +109,7 @@ Skills invoked dynamically: `arc-tdd-patterns`, `arc-memory`
 
 | | |
 |--|--|
-| **Model** | claude-sonnet-4-6 |
+| **Model** | sonnet |
 | **Read-only** | No (creates PR via MCP) |
 | **Triggers** | "Create a PR", "open a pull request", "publish my branch", "I'm ready to merge", "submit for review" |
 
@@ -142,7 +122,7 @@ Skills invoked dynamically: `arc-quality-standards`, `arc-tdd-patterns`
 
 | | |
 |--|--|
-| **Model** | claude-sonnet-4-6 |
+| **Model** | sonnet |
 | **Read-only** | No |
 | **Triggers** | "Prepare a release", "bump version to X.Y.Z", "create release branch", "ship vX.Y.Z" |
 
@@ -155,7 +135,7 @@ Skills invoked dynamically: `arc-release`
 
 | | |
 |--|--|
-| **Model** | claude-haiku-4-5-20251001 |
+| **Model** | haiku |
 | **Read-only** | No (generates release notes, configures tester groups) |
 | **Triggers** | "Send to TestFlight", "create beta build", "upload to TestFlight", "add testers", "update beta release notes", "distribute beta" |
 
@@ -168,7 +148,7 @@ Skills invoked dynamically: `arc-testflight`, `arc-xcode-cloud`, `arc-release`
 
 | | |
 |--|--|
-| **Model** | claude-sonnet-4-6 |
+| **Model** | sonnet |
 | **Read-only** | No (writes `aso/[app-id]/` output files) |
 | **Triggers** | "Optimize my App Store listing", "ASO audit", "improve my keywords", "update screenshots strategy", "write release notes", "prepare App Store metadata", "improve conversion rate" |
 
@@ -181,11 +161,11 @@ Skills invoked dynamically: `app-marketing-context`, `aso-audit`, `keyword-resea
 
 | | |
 |--|--|
-| **Model** | claude-sonnet-4-6 |
+| **Model** | sonnet |
 | **Read-only** | No |
 | **Triggers** | "Add a SwiftData attribute", "rename a model property", "add a relationship", "SwiftData migration crash", "schema version", "VersionedSchema" |
 
-Skills invoked dynamically: `swiftdata-pro`, `axiom:axiom-swiftdata-migration`, `axiom:axiom-swiftdata-migration-diag`, `axiom:axiom-swiftdata`, `arc-data-layer`, `arc-tdd-patterns`
+Skills invoked dynamically: `swiftdata-architecture`, `swiftdata-pro`, `axiom:axiom-data`, `swift-testing-doctrine`, `arc-mcp-xcode`, `arc-data-layer`, `arc-tdd-patterns`
 
 ---
 
@@ -194,7 +174,7 @@ Skills invoked dynamically: `swiftdata-pro`, `axiom:axiom-swiftdata-migration`, 
 
 | | |
 |--|--|
-| **Model** | claude-haiku-4-5-20251001 |
+| **Model** | haiku |
 | **Read-only** | Yes |
 | **Triggers** | "Audit my dependencies", "check for outdated packages", "are my dependencies up to date?", "check version consistency across projects", "dependency health check" |
 
@@ -206,9 +186,7 @@ Skills invoked dynamically: `arc-project-setup`
 
 | Agent | ARC Labs Skills | Van der Lee | Axiom Skills | MCPs |
 |-------|----------------|-------------|-------------|------|
-| `arc-swift-tdd` | arc-tdd-patterns, arc-swift-architecture, arc-presentation-layer, arc-data-layer | swift-concurrency, swiftdata-pro, swiftui-expert-skill, swiftui-liquid-glass | axiom:axiom-swift-testing | cupertino (search, symbols, read) |
-| `arc-swift-reviewer` | arc-quality-standards | swift-concurrency, swiftdata-pro, swiftui-expert-skill, localization | axiom:axiom-hig, axiom:axiom-ios-accessibility | cupertino search, apple-docs |
-| `arc-swift-debugger` | — | swift-concurrency, swiftdata-pro | axiom:axiom-swift-concurrency, axiom:axiom-ios-build, axiom:axiom-xcode-debugging, axiom:axiom-swiftdata, axiom:axiom-swift-testing | cupertino (search, symbols) |
+| `arc-swift-debugger` | — | swift-concurrency-strict, swiftdata-architecture, swiftdata-pro, swift-testing-doctrine, arc-mcp-xcode | axiom:axiom-concurrency, axiom:axiom-build, axiom:axiom-testing | cupertino (search, symbols) |
 | `arc-spm-manager` | arc-project-setup | — | axiom:axiom-xcode-mcp | cupertino search, xcode (mcpbridge — never xcodebuild) |
 | `arc-xcode-explorer` | — (inlined) | — | — | cupertino search (optional) |
 | `arc-linear-bridge` | arc-tdd-patterns, arc-memory | — | — | linear_get_issue, linear_list_issues, github_create_branch |
@@ -216,14 +194,14 @@ Skills invoked dynamically: `arc-project-setup`
 | `arc-release-orchestrator` | arc-release | — | — | github_create_branch, github_create_pr, linear_list_issues, workflow_get_conventions |
 | `arc-testflight` | arc-testflight, arc-xcode-cloud, arc-release | — | — | cupertino search, apple-docs (search + content) |
 | `arc-aso` | — | app-marketing-context, aso-audit, metadata-optimization, screenshot-optimization, app-store-featured, ab-test-store-listing, keyword-research, app-launch | — | apple-docs (search + content), WebSearch, WebFetch |
-| `arc-swiftdata-migration` | arc-data-layer, arc-tdd-patterns | swiftdata-pro | axiom:axiom-swiftdata-migration, axiom:axiom-swiftdata-migration-diag, axiom:axiom-swiftdata | cupertino (search + symbols), apple-docs (search + content) |
+| `arc-swiftdata-migration` | arc-data-layer, arc-tdd-patterns | swiftdata-architecture, swiftdata-pro, swift-testing-doctrine, arc-mcp-xcode | axiom:axiom-data | cupertino (search + symbols), apple-docs (search + content) |
 | `arc-dependency-auditor` | arc-project-setup | — | — | cupertino search, apple-docs search |
 
 ---
 
 ## Design Principles
 
-- **Minimum privilege**: read-only agents (`arc-swift-reviewer`, `arc-xcode-explorer`) have no Edit/Write tools
+- **Minimum privilege**: read-only agents (`arc-xcode-explorer`, `arc-dependency-auditor`) have no Edit/Write tools
 - **Dynamic skill invocation**: agents invoke skills relevant to the task, not all skills by default
 - **Environment first**: `arc-swift-debugger` always checks environment before touching code
 - **Model selection**: Haiku for deterministic tasks (SPM, exploration, scaffolding); Sonnet for complex reasoning (TDD, review, debugging)

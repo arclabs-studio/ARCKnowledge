@@ -5,7 +5,7 @@ description: |
   "are my dependencies up to date?", "check version consistency across projects",
   or "dependency health check". Read-only — produces a prioritized report. For
   applying the updates, use arc-spm-manager.
-model: claude-haiku-4-5-20251001
+model: haiku
 tools:
   - Read
   - Glob
@@ -91,6 +91,7 @@ Check for:
 3. **Revision pins** — dependencies pinned to a commit hash (cannot update automatically)
 4. **ARC Labs packages** — compare pinned version with latest tag on GitHub
 5. **Apple framework declarations** — verify system frameworks don't need explicit SPM declaration
+6. **Non-ARC dependencies** — every dependency outside `github.com/arclabs-studio/` needs a recorded approval. Pre-approved as official: Swift project packages (`apple/*`, `swiftlang/*`, `swift-server/*`) and the official MCP SDK (`modelcontextprotocol/swift-sdk`). List every other one as "needs recorded approval" unless the repo documents the approval (cite where)
 
 Use `mcp__cupertino__search` to verify which Apple frameworks require explicit SPM entries (e.g., `Charts`, `TabularData`) vs. those available as system frameworks.
 
@@ -102,7 +103,7 @@ For each outdated package, classify:
 
 | Category | Criteria |
 |----------|----------|
-| 🔴 Action Required | Security advisory, major breaking changes pending, pinned to branch/revision |
+| 🔴 Action Required | Security advisory, major breaking changes pending, pinned to branch/revision, non-ARC dependency without recorded approval |
 | 🟡 Updates Available | Minor or patch updates available, semver-compatible |
 | ✅ Up to Date | Pinned version matches latest release |
 | ⚠️ Unknown | Cannot determine (private package, network error) |
@@ -140,6 +141,9 @@ Output the full audit report:
 
 ## Branch/Revision Pins (Unstable)
 [list any packages pinned to branch or commit]
+
+## Non-ARC Dependencies
+[each non-ARC package: pre-approved / approval recorded at [where] / needs recorded approval]
 
 ---
 ## Recommended Next Steps

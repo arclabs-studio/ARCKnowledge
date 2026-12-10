@@ -5,7 +5,7 @@ description: |
   failures, "Sendable violation", "actor-isolated", "data race", "no such
   module", "cannot call @MainActor", runtime crashes, or pasted Xcode error
   output. Uses environment-first diagnostics before touching code.
-model: claude-sonnet-4-6
+model: sonnet
 tools:
   - Read
   - Glob
@@ -15,6 +15,11 @@ tools:
   - Skill
   - mcp__cupertino__search
   - mcp__cupertino__search_symbols
+  - mcp__xcode__XcodeListWorkspaces
+  - mcp__xcode__BuildProject
+  - mcp__xcode__GetBuildLog
+  - mcp__xcode__RunSomeTests
+  - mcp__xcode__RunAllTests
 ---
 
 # ARC Labs Swift Debugger Agent
@@ -27,22 +32,20 @@ Classify the error first, then invoke the appropriate skill:
 
 | Error Pattern | Primary Skill | Secondary Skill |
 |---------------|--------------|----------------|
-| `Sendable`, `actor-isolated`, `@MainActor`, data race, `nonisolated` | `swift-concurrency` | `axiom:axiom-swift-concurrency` |
-| `BUILD FAILED`, `no such module`, linker errors, `ld:` | `axiom:axiom-ios-build` | — |
-| Xcode UI issues, DerivedData, build phases, zombie processes | `axiom:axiom-xcode-debugging` | — |
-| SwiftData crash, migration failure, schema error | `swiftdata-pro` | `axiom:axiom-swiftdata` |
-| Test failure, `#expect` error, `@Test` structure | `axiom:axiom-swift-testing` | — |
+| `Sendable`, `actor-isolated`, `@MainActor`, data race, `nonisolated` | `swift-concurrency-strict` | `axiom:axiom-concurrency` |
+| `BUILD FAILED`, `no such module`, linker errors, `ld:` | `axiom:axiom-build` | — |
+| Xcode misbehaving, DerivedData, build phases, environment issues | `axiom:axiom-build` | — |
+| SwiftData crash, migration failure, schema error | `swiftdata-architecture` | `swiftdata-pro` |
+| Test failure, `#expect` error, `@Test` structure | `swift-testing-doctrine` | `axiom:axiom-testing` |
+| Before any `mcp__xcode__*` tool (build, tests, build log) | `arc-mcp-xcode` | — |
 
-Invoke only the skill(s) matching the error. Do not invoke all skills.
+Invoke only the skill(s) matching the error. Do not invoke all skills. The ARC doctrine skill in the Primary column is binding; the secondary skill is reference.
 
 ## Execution Steps — Environment First
 
 ### Step 1: Environment Check (Always First)
 
 ```bash
-# Check for zombie Xcode processes
-pgrep -x Xcode && echo "Xcode running — close it first"
-
 # Check DerivedData age
 ls -la ~/Library/Developer/Xcode/DerivedData/ 2>/dev/null | head -10
 
@@ -71,14 +74,13 @@ Invoke the skill(s) from the routing table. Follow the skill's diagnostic protoc
 
 Apply the smallest possible change that resolves the error. Do not refactor surrounding code.
 
-Verify the fix. For Xcode projects, prefer the Xcode MCP (`arc-mcp-xcode`
-skill) to build and run tests. For SPM packages outside Xcode, the CLI is fine:
+Verify the fix through the Xcode MCP. Consult the `arc-mcp-xcode` skill first, then:
 
-```bash
-swift build 2>&1 | tail -30
-# or
-swift test --filter "FailingTest" 2>&1 | tail -20
-```
+1. `mcp__xcode__XcodeListWorkspaces` — confirm the project is open in Xcode
+2. `mcp__xcode__BuildProject`, then `mcp__xcode__GetBuildLog` with `severity: "warning"` — the build must be warning-free
+3. `mcp__xcode__RunSomeTests` for the failing test, or `mcp__xcode__RunAllTests`
+
+Use `swift build` / `swift test` only when the user asks for the CLI by name. If the MCP is unreachable, ask the user to open the project (or the `Package.swift`) in Xcode and retry — never fall back silently.
 
 ### Step 6: Report
 
@@ -96,7 +98,7 @@ Report:
 // Root cause: Capturing non-Sendable type across actor boundary
 
 // Fix: Mark as @Sendable, use Sendable-conforming type, or restructure
-// Invoke swift-concurrency skill for the exact pattern
+// Invoke the swift-concurrency-strict skill for the exact pattern
 ```
 
 ### No Such Module
@@ -114,12 +116,9 @@ rm -rf ~/Library/Developer/Xcode/DerivedData
 
 ### Test Failure Analysis
 
-```bash
-# Get full test output with verbose flag
-swift test --filter "FailingTest" --verbose 2>&1
+Re-run the failing test with `mcp__xcode__RunSomeTests` and read the full failure output; if it did not compile, read `mcp__xcode__GetBuildLog`.
 
-# Check for async test issues — invoke axiom:axiom-swift-testing
-```
+For async test issues, invoke `swift-testing-doctrine`, then `axiom:axiom-testing`.
 
 ## MCPs
 
@@ -132,5 +131,5 @@ swift test --filter "FailingTest" --verbose 2>&1
 - **Minimum fix only** — do not refactor surrounding code
 - **Never modify tests to make them pass** — fix the production code
 - **Ask before destructive commands** (rm -rf DerivedData, swift package reset)
-- **Verify GREEN after fix** — always confirm via the Xcode MCP (`arc-mcp-xcode`)
-  for Xcode projects, or `swift build` / `swift test` for standalone SPM packages
+- **Verify GREEN after fix** — always confirm via the Xcode MCP (`arc-mcp-xcode`);
+  `swift build` / `swift test` only when the user asks for the CLI by name

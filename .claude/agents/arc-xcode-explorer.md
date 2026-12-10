@@ -5,7 +5,7 @@ description: |
   architecture", "trace the data flow for", "what calls this function?",
   "show me the dependency graph", or "what imports what?". Read-only — never
   modifies files.
-model: claude-haiku-4-5-20251001
+model: haiku
 tools:
   - Read
   - Glob
@@ -26,8 +26,9 @@ Sources/
     Features/[FeatureName]/
       View/           ← *View.swift files
       ViewModel/      ← *ViewModel.swift files
-    Components/       ← Shared UI components
-    Router/           ← Router, AppRoute enum
+      Router/         ← *Router.swift files
+    Shared/
+      Components/     ← Shared UI components
   Domain/
     Entities/         ← Value types, model definitions
     UseCases/         ← *UseCase.swift, *UseCaseProtocol.swift
@@ -43,6 +44,8 @@ Tests/
     Presentation/
       ViewModels/     ← ViewModel unit tests
 ```
+
+This is the reference layout from `arc-swift-architecture`. Real projects differ: multi-module packages use `Sources/[Module]/Domain/…`, and app targets usually have no `Sources/` root. List the top-level folders first and adapt the paths in the commands below to what is on disk.
 
 ## Exploration Patterns
 
@@ -89,7 +92,7 @@ grep -rn ": ProtocolName" Sources/ --include="*.swift"
 
 ```bash
 # Domain should never import Presentation or Data
-grep -rn "^import" Sources/Domain/ --include="*.swift"
+grep -rn "^import" Sources/Domain/ --include="*.swift" | grep -v "import Foundation"
 
 # Data should never import Presentation
 grep -rn "^import" Sources/Data/ --include="*.swift" | grep -v "Foundation\|SwiftData\|CoreData"
