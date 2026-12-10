@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Business rules vs presentation logic** — `CLAUDE.md` defines what stays in a ViewModel (input checks, shaping values for display, calling Use Cases) and what belongs in a Use Case. SwiftData writes go through a Use Case and a `ModelActor` repository.
+- **View sections are `struct` views** — the private-extension rule (Critical Rule 15) covers private methods only; `CLAUDE.md` no longer shows a `private extension` with `some View` properties as correct.
+- **`Quality/api-keys.md`** — Keychain is the standard for runtime secrets; obfuscation is reduced to a note.
 - **Baseline raised to iOS 26, Swift 6.2 and Xcode 26** — package manifest templates use `swift-tools-version: 6.2` and `.v26` platforms; README, DocC and review templates state iOS 26.0+ / Swift 6.2+ / Xcode 26.0+; the Xcode deployment target is 26.0. Existing packages and apps on tools 6.0+ and iOS 18 stay valid until they migrate. CI runner images, Xcode paths and simulator names in the examples are unchanged and follow the ARCDevTools workflows.
 - **Coverage rule unified** — every guide and skill now states the same rule: CI fails below 80% in packages and apps; packages target 100% and CI warns below it. Replaces the previous figures (60% minimum for apps, 100% required for packages).
 - **`@MainActor` guidance aligned with Critical Rule 14** — removed the remaining "per-method only" statements in `CLAUDE.md`, `Layers/presentation.md`, `arc-final-review` and `arc-swift-architecture`. App-target ViewModels are `@MainActor` at class level; package types stay `nonisolated` with justified `@MainActor`. App targets and UI-only packages default to `MainActor` isolation.
@@ -17,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The ten remaining agents** — tools use the real `mcp__arc-workflow__*` namespace and parameter names; build and test steps go through the Xcode MCP; nonexistent `axiom-*` skill names replaced; models use aliases; `arc-release-orchestrator` follows the release rule (`develop → main` PR, annotated tag on `main`) and no longer edits `project.pbxproj`; the SwiftData migration test template opens one on-disk store instead of two in-memory containers.
 - **Examples no longer use forbidden APIs** — code samples now use `.formatted()` instead of `DateFormatter` and `String(format:)`, and `Date(_:strategy:)` instead of `ISO8601DateFormatter`. The forbidden-API table points to typed notification observers first, and the `didBecomeActive` sample uses `scenePhase`. The test tree no longer lists `XCTestCase+Helpers.swift`, and the SwiftLint inline-disable sample no longer shows a force cast.
 - **Package manifest template** — removed the redundant `.enableUpcomingFeature("StrictConcurrency")`; `swiftLanguageModes: [.v6]` already enables complete checking.
 - **`ci_scripts/` location** — `Tools/xcode.md` and `arc-xcode-cloud` now place the folder next to the `.xcodeproj` or `.xcworkspace`, as Xcode Cloud requires.
@@ -26,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Agents `arc-swift-tdd` and `arc-swift-reviewer`** — retired in favour of `arc-test-engineer` and `arc-constitution-review`, the checkpoints the constitution names. Projects that already ran `arcdevtools-setup` keep two dangling symlinks until they run it again.
 - **Dot-notation key convention** (`feature.screen.element`), the hand-written `Localizable.xcstrings` JSON examples, the `NSLocalizedString` examples and the SwiftGen recommendation in `Tools/xcode.md` and `Quality/ui-guidelines.md`.
 
 ## [1.0.0] - 2026-08-20

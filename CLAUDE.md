@@ -176,6 +176,19 @@ Domain/          Entities, Use Cases, Repository Protocols — ALL business logi
 Data/            Repository Implementations, Data Sources, DTOs
 ```
 
+### Business Rules vs Presentation Logic
+
+Business rules live in Use Cases. A ViewModel holds presentation logic only.
+
+| | Use Case (Domain) | ViewModel (Presentation) |
+|---|---|---|
+| **Validation** | Business rules: "the user is active", "at most 100 favorites" | Input checks for immediate feedback: empty field, button enabled |
+| **Transformation** | Domain calculations: totals, discounts, rule-based filters | Shaping values for the screen: grouping into sections, choosing the state to show |
+| **Orchestration** | Combining repositories and steps that carry rules | Loading state, calling the Use Case, showing the error, navigating |
+| **Persistence** | Through a repository; with SwiftData the repository is a `ModelActor` | Never; a ViewModel does not touch a `ModelContext` |
+
+Display helpers live in `extension <Model>`.
+
 ### Presentation Layer Rules
 
 Both **Views** and **ViewModels** belong to the Presentation layer. Neither contains business logic:
@@ -389,24 +402,26 @@ ALL private methods MUST be extracted to a `private extension`. Never use `// MA
 
 ```swift
 // ✅ Correct
-struct MyView: View {
+final class OrderViewModel {
     // MARK: Public Functions
-    var body: some View { content }
+    func onTappedConfirm() async { await submit() }
 }
 
 // MARK: - Private Functions
-private extension MyView {
-    var content: some View { Text("Hello") }
+private extension OrderViewModel {
+    func submit() async { }
 }
 
 // ❌ Wrong: private methods inside the type body
-struct MyView: View {
-    var body: some View { content }
+final class OrderViewModel {
+    func onTappedConfirm() async { await submit() }
 
     // MARK: Private Functions
-    private var content: some View { Text("Hello") }
+    private func submit() async { }
 }
 ```
+
+**View sections are not private members.** Each section of a screen is its own `struct` conforming to `View`, with narrow inputs, in its own file. A `private var header: some View` shares the parent's invalidation boundary, so it does not reduce update cost. The exception is a tiny fragment reused two or three times inside one `body`.
 
 ### Naming
 - **Types**: PascalCase (`UserProfile`, `LoadingState`)
