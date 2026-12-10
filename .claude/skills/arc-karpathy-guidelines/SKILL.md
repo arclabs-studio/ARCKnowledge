@@ -58,7 +58,7 @@ Would that be enough, or do you need more?
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
-- No premature protocol extraction — if only one concrete type exists, skip the protocol.
+- No premature protocol extraction — skip the protocol for a helper with one concrete type. Injected dependencies (repositories, services, Use Cases) always sit behind a protocol: it is the test seam.
 - If you write 200 lines and 50 would do, rewrite it.
 
 Ask yourself: *Would a senior engineer say this is overcomplicated? If yes, simplify.*
@@ -129,7 +129,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 | Principle | ARC Labs rule it reinforces | New emphasis it adds |
 |-----------|---------------------------|---------------------|
 | Think Before Coding | Plan Mode for complex tasks | Explicit assumption-surfacing; push back on over-specified requests |
-| Simplicity First | No abstractions for single-use code; no force-unwrap hacks | Apply even to architecture choices (skip protocol if one concrete type) |
+| Simplicity First | No abstractions for single-use code; no force-unwrap hacks | Apply even to architecture choices (skip the protocol for a non-injected helper with one concrete type) |
 | Surgical Changes | Private methods in private extension; match existing style | Applies across layers — don't "improve" Domain while fixing Presentation |
 | Goal-Driven Execution | TDD with Swift Testing (`arc-tdd-patterns`) | Frame ALL tasks as verifiable criteria, not just test tasks |
 

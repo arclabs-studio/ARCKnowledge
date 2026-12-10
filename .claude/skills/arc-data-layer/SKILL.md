@@ -177,7 +177,7 @@ extension UserDTO {
                 email: user.email,
                 name: user.name,
                 avatarUrl: user.avatarURL?.absoluteString,
-                createdAt: ISO8601DateFormatter().string(from: user.createdAt))
+                createdAt: user.createdAt.formatted(.iso8601))
     }
 }
 ```

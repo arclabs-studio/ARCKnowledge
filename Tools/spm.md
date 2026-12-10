@@ -97,10 +97,10 @@ ARCStorage/
 │       │   └── SwiftDataIntegrationTests.swift
 │       └── Mocks/
 │           └── MockStorageProvider.swift
-├── Example/                          # Example Demo App (standalone Xcode project)
-│   └── ExampleApp/
-│       ├── ExampleApp.xcodeproj      # Independent Xcode project
-│       ├── ExampleApp/
+├── Examples/                         # Demo app (standalone Xcode project)
+│   └── ARCStorageDemoApp/
+│       ├── ARCStorageDemoApp.xcodeproj   # Independent Xcode project
+│       ├── ARCStorageDemoApp/
 │       │   ├── App.swift
 │       │   └── ContentView.swift
 │       └── README.md
@@ -110,7 +110,7 @@ ARCStorage/
         └── GettingStarted.md
 ```
 
-**Note**: The Example folder contains a standalone Xcode project (`.xcodeproj`), NOT an executable target in `Package.swift`. See [packages.md](../Projects/packages.md#-example-demo-apps) for detailed guidelines.
+**Note**: The `Examples/` folder contains a standalone Xcode project (`.xcodeproj`), NOT an executable target in `Package.swift`. See [packages.md](../Projects/packages.md#-example-demo-apps) for detailed guidelines.
 
 ---
 

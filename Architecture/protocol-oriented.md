@@ -75,7 +75,10 @@ final class MockAPIClient: APIClient {
     var mockResponse: Any?
     
     func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T {
-        mockResponse as! T
+        guard let response = mockResponse as? T else {
+            throw URLError(.cannotDecodeContentData)
+        }
+        return response
     }
 }
 ```

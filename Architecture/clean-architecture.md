@@ -464,7 +464,7 @@ struct UserDTO: Codable, Sendable {
             name: user.name,
             avatarUrl: user.avatarURL?.absoluteString,
             isActive: user.isActive,
-            createdAt: ISO8601DateFormatter().string(from: user.createdAt)
+            createdAt: user.createdAt.formatted(.iso8601)
         )
     }
 }

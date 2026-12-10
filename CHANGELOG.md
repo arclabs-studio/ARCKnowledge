@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Examples no longer use forbidden APIs** — code samples now use `.formatted()` instead of `DateFormatter` and `String(format:)`, and `Date(_:strategy:)` instead of `ISO8601DateFormatter`. The forbidden-API table points to typed notification observers first, and the `didBecomeActive` sample uses `scenePhase`. The test tree no longer lists `XCTestCase+Helpers.swift`, and the SwiftLint inline-disable sample no longer shows a force cast.
 - **Package manifest template** — removed the redundant `.enableUpcomingFeature("StrictConcurrency")`; `swiftLanguageModes: [.v6]` already enables complete checking.
 - **`ci_scripts/` location** — `Tools/xcode.md` and `arc-xcode-cloud` now place the folder next to the `.xcodeproj` or `.xcworkspace`, as Xcode Cloud requires.
+- **Leftovers of already-decided rules** — the old app coverage table (60%/80%) in `arc-tdd-patterns`, per-method `@MainActor` on app ViewModel examples, the "unnecessary `@MainActor`" review item, force unwraps and a force cast in examples marked as correct, `Color("BrandPrimary")`, `Color+Hex.swift`, `UINavigationBar.appearance()` and a Swift 6.0 / iOS 17 requirements table.
+- **Demo app folder** — every guide now uses `Examples/[PackageName]DemoApp`, as the packages do.
+- **`arc-karpathy-guidelines`** — the "skip the protocol" advice no longer applies to injected dependencies.
 
 ### Removed
 

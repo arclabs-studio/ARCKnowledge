@@ -29,7 +29,9 @@
 final class UserManager {
     func fetchUser(id: UUID) async throws -> User {
         // Network logic
-        let url = URL(string: "https://api.example.com/users/\(id)")!
+        guard let url = URL(string: "https://api.example.com/users/\(id)") else {
+            throw URLError(.badURL)
+        }
         let (data, _) = try await URLSession.shared.data(from: url)
         return try JSONDecoder().decode(User.self, from: data)
     }
@@ -64,7 +66,9 @@ final class UserManager {
 // Network responsibility
 final class UserAPIClient {
     func fetchUser(id: UUID) async throws -> UserDTO {
-        let url = URL(string: "https://api.example.com/users/\(id)")!
+        guard let url = URL(string: "https://api.example.com/users/\(id)") else {
+            throw URLError(.badURL)
+        }
         let (data, _) = try await URLSession.shared.data(from: url)
         return try JSONDecoder().decode(UserDTO.self, from: data)
     }
@@ -532,7 +536,9 @@ final class UserProfileViewModel {
     private let apiClient = URLSession.shared  // Direct dependency!
     
     func loadUser() async {
-        let url = URL(string: "https://api.example.com/user")!
+        guard let url = URL(string: "https://api.example.com/user") else {
+            throw URLError(.badURL)
+        }
         let (data, _) = try! await apiClient.data(from: url)
         // Process data...
     }
@@ -561,7 +567,9 @@ final class UserRepositoryImpl: UserRepositoryProtocol {
     }
     
     func getUser() async throws -> User {
-        let url = URL(string: "https://api.example.com/user")!
+        guard let url = URL(string: "https://api.example.com/user") else {
+            throw URLError(.badURL)
+        }
         let (data, _) = try await apiClient.data(from: url)
         return try JSONDecoder().decode(User.self, from: data)
     }

@@ -75,7 +75,7 @@ ARCPackageName/
 │   └── ARCPackageNameTests/
 │       ├── Unit/
 │       └── Mocks/
-├── Example/                   # Demo app (standalone Xcode project)
+├── Examples/                  # Demo app (standalone Xcode project)
 │   └── ARCPackageNameDemoApp/
 │       └── ARCPackageNameDemoApp.xcodeproj
 └── Documentation.docc/
@@ -201,7 +201,7 @@ Bug fix        -> PATCH (1.0.0 -> 1.0.1)
 Demo apps **MUST** be standalone Xcode projects:
 
 ```
-Example/
+Examples/
 └── ARCPackageNameDemoApp/
     └── ARCPackageNameDemoApp.xcodeproj
 ```

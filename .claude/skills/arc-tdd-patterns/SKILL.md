@@ -32,10 +32,7 @@ metadata:
 
 ### Coverage Requirements
 
-| Project Type | Minimum Coverage | Target |
-|--------------|-----------------|--------|
-| **Swift Packages** | 80% | 100% |
-| **iOS Apps** | 60% | 80% |
+CI fails below 80% in packages and apps. Packages target 100% and CI warns below it.
 
 ### Swift Testing Basics
 
@@ -246,7 +243,7 @@ struct GetRestaurantsUseCaseTests {
 #if DEBUG
 extension User {
     static var mock: User {
-        User(id: UUID(uuidString: "12345678-1234-1234-1234-123456789012")!,
+        User(id: UUID(),
              email: "test@example.com",
              name: "Test User",
              avatarURL: nil,
