@@ -106,9 +106,9 @@ Text("Title")
 Text("Subtitle")
     .foregroundStyle(.secondary)
 
-// ✅ Good: Use asset catalog colors with light/dark variants
+// ✅ Good: Use asset catalog colors through their generated symbols
 Text("Brand")
-    .foregroundStyle(Color("BrandPrimary"))
+    .foregroundStyle(Color(.brandPrimary))
 
 // ❌ Bad: Hardcoded colors
 Text("Title")

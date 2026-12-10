@@ -310,6 +310,7 @@ import ARCLogger
 import ARCNavigation
 import Foundation
 
+@MainActor
 @Observable
 final class UserProfileViewModel {
     
@@ -361,7 +362,6 @@ final class UserProfileViewModel {
         router.navigate(to: .editProfile(user))
     }
 
-    @MainActor
     func onTappedSignOut() async {
         ARCLogger.shared.info("User requested sign out")
 
@@ -389,7 +389,6 @@ final class UserProfileViewModel {
 // MARK: - Private Functions
 
 private extension UserProfileViewModel {
-    @MainActor
     func loadProfile() async {
         isLoading = true
         errorMessage = nil
@@ -536,6 +535,7 @@ enum LoadingState<T: Equatable>: Equatable {
     case error(String)
 }
 
+@MainActor
 @Observable
 final class RestaurantListViewModel {
     private(set) var state: LoadingState<[Restaurant]> = .idle
@@ -559,6 +559,7 @@ final class RestaurantListViewModel {
 #### 2. Private(set) for Mutable State
 
 ```swift
+@MainActor
 @Observable
 final class SearchViewModel {
     // ✅ Good: Private setter
@@ -573,6 +574,7 @@ final class SearchViewModel {
 #### 3. Method Naming Convention
 
 ```swift
+@MainActor
 @Observable
 final class HomeViewModel {
     // ✅ Good: Prefix with "on" for user actions
@@ -581,7 +583,7 @@ final class HomeViewModel {
     func onAppear() { }
 
     // ✅ Good: Standard naming for internal methods
-    @MainActor private func loadRestaurants() async { ... }
+    private func loadRestaurants() async { ... }
     private func formatDate(_ date: Date) -> String { ... }
 }
 ```
@@ -915,9 +917,9 @@ Button("Load Profile") {
 }
 
 // 2. ViewModel Coordinates
+@MainActor
 @Observable
 final class ProfileViewModel {
-    @MainActor
     func onTappedLoadProfile() async {
         isLoading = true
 
@@ -1040,6 +1042,7 @@ final class BadViewModel {
 }
 
 // ✅ RIGHT
+@MainActor
 @Observable
 final class GoodViewModel {
     private let router: Router<AppRoute>
@@ -1060,6 +1063,7 @@ final class BadViewModel {
 }
 
 // ✅ RIGHT
+@MainActor
 @Observable
 final class GoodViewModel {
     private(set) var isLoading: Bool = false  // Only ViewModel changes

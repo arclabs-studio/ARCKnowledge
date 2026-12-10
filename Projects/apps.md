@@ -278,7 +278,6 @@ struct FavResApp: App {
     
     init() {
         setupLogging()
-        setupAppearance()
     }
     
     // MARK: View
@@ -302,13 +301,6 @@ private extension FavResApp {
             minimumLevel: .debug,
             destinations: [ConsoleDestination()]
         )
-    }
-    
-    func setupAppearance() {
-        // Configure global UI appearance
-        UINavigationBar.appearance().largeTitleTextAttributes = [
-            .font: UIFont.systemFont(ofSize: 34, weight: .bold)
-        ]
     }
 }
 ```

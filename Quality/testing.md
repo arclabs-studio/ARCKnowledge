@@ -188,7 +188,7 @@ struct GetUserProfileUseCaseTests {
         // Arrange
         let mockRepository = MockUserRepository()
         let useCase = GetUserProfileUseCase(userRepository: mockRepository)
-        let invalidId = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!
+        let invalidId = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000000"))
         
         // Act & Assert
         await #expect(throws: DomainError.invalidUserId) {
@@ -256,7 +256,7 @@ struct UserRepositoryTests {
         )
         
         // Act
-        let user = try await repository.getUser(by: UUID(uuidString: cachedUser.id)!)
+        let user = try await repository.getUser(by: #require(UUID(uuidString: cachedUser.id)))
         
         // Assert
         #expect(mockLocal.getUserCalled == true)
@@ -279,7 +279,7 @@ struct UserRepositoryTests {
         )
         
         // Act
-        let user = try await repository.getUser(by: UUID(uuidString: remoteUser.id)!)
+        let user = try await repository.getUser(by: #require(UUID(uuidString: remoteUser.id)))
         
         // Assert
         #expect(mockRemote.fetchUserCalled == true)
@@ -559,7 +559,7 @@ struct EmailValidationTests {
 extension User {
     static var mock: User {
         User(
-            id: UUID(uuidString: "12345678-1234-1234-1234-123456789012")!,
+            id: UUID(),
             email: "test@example.com",
             name: "Test User",
             avatarURL: URL(string: "https://example.com/avatar.jpg"),

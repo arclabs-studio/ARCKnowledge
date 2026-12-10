@@ -245,7 +245,7 @@ let result = await useCase.execute()
 #expect(result == true)
 ```
 
-For StoreKit testing in the simulator, see `Example/ARCPurchasingDemoApp/README.md` in the ARCPurchasing package.
+For StoreKit testing in the simulator, see `Examples/ARCPurchasingDemoApp/README.md` in the ARCPurchasing package.
 
 ---
 
