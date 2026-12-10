@@ -1010,7 +1010,7 @@ Xcode Cloud is the **recommended CI/CD solution** for ARC Labs iOS apps. It is A
 |---------|---------|
 | **Free Tier** | 25 compute hours/month |
 | **Configuration** | Via Xcode/App Store Connect UI — no YAML files |
-| **Customization** | `ci_scripts/` shell scripts at project root |
+| **Customization** | `ci_scripts/` shell scripts next to the `.xcodeproj` or `.xcworkspace` |
 | **Advantages** | Native simulator, automatic signing, zero macOS overhead |
 
 ### Quick Setup

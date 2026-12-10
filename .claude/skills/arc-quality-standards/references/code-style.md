@@ -789,7 +789,7 @@ These APIs are banned across all ARC Labs projects. Using them fails code review
 | `DateFormatter`, `.stringFromDate(...)` | `.formatted()` / `.formatted(.dateTime…)` | Locale-aware, concise |
 | `withAnimation()` | `arcWithAnimation()` (ARC apps) | Respects Reduce Motion |
 | Raw UIKit (`UIView`, `UIViewRepresentable`) for tasks SwiftUI handles natively | SwiftUI-native API | Avoids bridging overhead |
-| `NotificationCenter.addObserver(_:selector:name:object:)` | `.onReceive(NotificationCenter.default.publisher(for:))` | Swift 6 safe |
+| `NotificationCenter.addObserver(_:selector:name:object:)` | Typed `MainActorMessage`/`AsyncMessage` observers; else `.onReceive` / async notifications | Swift 6 safe |
 | Completion handlers where `async` equivalent exists | `async/await` | Structured concurrency |
 | `nonisolated(unsafe)` | Proper actor isolation | Masks real data-race bugs |
 | Force unwrap `!`, force try `try!`, force cast `as!` | `guard let` / `if let` / `??` | SwiftLint error |
